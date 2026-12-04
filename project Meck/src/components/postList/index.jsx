@@ -1,21 +1,7 @@
 import styles from "./style.module.css";
 import Post from "../post/";
-import { useState } from "react";
-import { useEffect } from "react";
-import axios from "axios";
 
-function PostList() {
-  const [posts, setPosts] = useState([]);
-
-  useEffect(() => {
-    axios
-      .get("https://6b127c24346a7b14ea751923.mockapi.io/posts")
-      .then((response) => {
-        const posts = response.data;
-        setPosts(posts);
-      });
-  }, []);
-
+function PostList({ posts }) {
   return (
     <div className={styles.postList}>
       <h2>Список постов</h2>
