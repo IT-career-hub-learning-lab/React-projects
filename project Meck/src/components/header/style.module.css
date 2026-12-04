@@ -1,0 +1,32 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background-color: #3f5cc0;
+  padding: 38px;
+}
+img {
+  width: 132px;
+  height: 48px;
+}
+.navList {
+  display: flex;
+  align-items: center;
+  gap: 120px;
+}
+li {
+  list-style: none;
+  font-size: 16px;
+  font-weight: 700;
+  position: relative;
+}
+li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -60px;
+  width: 1px;
+  height: 24px;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.35);
+}
