@@ -1,0 +1,43 @@
+.post {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 12px;
+  margin-bottom: 18px;
+  background-color: #4a6bce;
+  border-radius: 8px;
+}
+
+.postUser {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 12px;
+  border-right: 1px solid #3f5db8;
+}
+
+.postUser img {
+  width: 42px;
+  height: 42px;
+}
+
+.postContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1; /* займає все вільне місце */
+}
+
+.postFunctionality {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.post button {
+  padding: 6px 8px;
+  background-color: #33588c;
+  border: none;
+  cursor: pointer;
+}
