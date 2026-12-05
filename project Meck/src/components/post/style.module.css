@@ -1,0 +1,89 @@
+.post {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 20px;
+  background: var(--glass);
+  border: var(--glass-border);
+  border-radius: 20px;
+}
+
+.postUser {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-right: 14px;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.postUser img {
+  width: 40px;
+  height: 40px;
+  filter: invert(1);
+}
+
+.postUser p,
+.postFunctionality p {
+  margin: 0;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.postContent {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.postContent h2 {
+  margin: 0;
+  font-size: 27px;
+}
+
+.postContent p {
+  margin: 0;
+  font-size: 24px;
+}
+
+.postFunctionality {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.postFunctionality button {
+  padding: 9px 18px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--wine);
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.postFunctionality p {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 700;
+  font-size: 20px;
+}
+.postUser p {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 700;
+  font-size: 20px;
+}
+
+@media (max-width: 600px) {
+  .post {
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .postUser p {
+    display: none;
+  }
+
+  .postContent p {
+    font-size: 18px;
+  }
+}

@@ -1,0 +1,95 @@
+.panel {
+  position: sticky;
+  top: 24px;
+  align-self: flex-start;
+  width: 400px;
+  min-height: 600px;
+  padding: 32px;
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  border: var(--glass-border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.panel h2 {
+  margin: 0 0 40px;
+  font-size: 36px;
+  text-align: center;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px;
+  background: var(--glass);
+  border: var(--glass-border);
+  border-radius: 20px;
+}
+
+.card img {
+  align-self: flex-start;
+  width: 40px;
+  height: 40px;
+  filter: invert(1);
+}
+
+.postForm,
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.fields label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.fields input,
+.fields textarea {
+  width: 100%;
+  padding: 16px;
+  font-size: 17px;
+  color: #fff;
+  background: rgba(20, 15, 18, 0.55);
+  border: none;
+  border-bottom: 1px solid var(--ice);
+}
+
+.fields textarea {
+  height: 130px;
+  resize: none;
+}
+
+.fields input::placeholder,
+.fields textarea::placeholder {
+  color: #b9bec8;
+}
+
+.postForm button {
+  align-self: flex-end;
+  margin-top: 10px;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--wine);
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+@media (max-width: 1050px) {
+  .panel {
+    position: static;
+    align-self: stretch;
+    width: 100%;
+    min-height: auto;
+    padding: 24px 12px;
+  }
+}
