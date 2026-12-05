@@ -1,42 +1,77 @@
 .post {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 26px;
+  min-height: 84px;
   padding: 12px;
   margin-bottom: 18px;
-  background-color: #3f5cc0;
+  background-color: #4a6bce;
   border-radius: 8px;
 }
 
 .postUser {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding-right: 12px;
+  gap: 6px;
+  padding-right: 10px;
   border-right: 1px solid #3f5db8;
 }
 
 .postUser img {
-  width: 42px;
-  height: 42px;
+  width: 26px;
+  height: 26px;
+}
+
+.postUser p {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 .postContent {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
   flex: 1;
+  min-width: 0;
+}
+
+.postContent h2 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.postContent p {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
 }
 
 .postFunctionality {
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   align-items: flex-end;
-  gap: 16px;
+  align-self: stretch;
 }
 
-.post button {
-  padding: 6px 8px;
+.postFunctionality p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.postFunctionality button {
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
   background-color: #33588c;
   border: none;
   cursor: pointer;

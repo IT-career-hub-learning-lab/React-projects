@@ -1,5 +1,7 @@
 .main {
   display: flex;
   justify-content: space-around;
+  align-items: stretch;
+  gap: 62px;
   padding: 64px;
 }
