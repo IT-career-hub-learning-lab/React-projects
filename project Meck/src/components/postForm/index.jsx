@@ -3,33 +3,35 @@ import PersonIcon from "../../assets/icons/person-icon.svg";
 import { useForm } from "react-hook-form";
 import axios from "axios";
 function PostForm({ setPosts }) {
-  const { register, handleSubmit } = useForm();
+  const { register, handleSubmit, reset } = useForm();
 
   const onSubmit = (data) => {
     axios
       .post("https://6b127c24346a7b14ea751923.mockapi.io/posts", data)
       .then((response) => {
         setPosts((prevPosts) => [...prevPosts, response.data]);
+        reset();
       });
   };
 
   return (
     <div>
       <h2>Создать пост</h2>
-      <img src={PersonIcon} alt="Person Icon" />
       <form className={styles.postForm} onSubmit={handleSubmit(onSubmit)}>
         <label htmlFor="title">Заголовок</label>
+        <img src={PersonIcon} alt="Person Icon" />
         <input
           id="title"
           type="text"
           placeholder="Заголовок"
-         {...register("title")}
+          {...register("title")}
         />
-        <label htmlFor="content">Текст поста</label>
+
+        <label htmlFor="text">Текст поста</label>
         <textarea
-          id="content"
+          id="text"
           placeholder="Введите текст..."
-         {...register("content")}
+          {...register("text")}
         ></textarea>
         <button type="submit">Публикация</button>
       </form>

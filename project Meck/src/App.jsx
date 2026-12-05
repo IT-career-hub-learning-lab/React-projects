@@ -18,11 +18,19 @@ function App() {
       });
   }, []);
 
+  function handleDelete(id) {
+    axios
+      .delete(`https://6b127c24346a7b14ea751923.mockapi.io/posts/${id}`)
+      .then(() => {
+        setPosts((prevPosts) => prevPosts.filter((post) => post.id !== id));
+      });
+  }
+
   return (
     <div className="app">
       <Header />
       <div className="main">
-        <PostList posts={posts} />
+        <PostList posts={posts} handleDelete={handleDelete} />
         <PostForm setPosts={setPosts} />
       </div>
     </div>

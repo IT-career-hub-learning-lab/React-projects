@@ -1,7 +1,12 @@
 import styles from "./style.module.css";
 import PersonIcon from "../../assets/icons/person-icon.svg";
 
-function Post({ post }) {
+
+function Post({ post, handleDelete }) {
+
+
+
+
   return (
     <div className={styles.post}>
       <div className={styles.postUser}>
@@ -10,11 +15,11 @@ function Post({ post }) {
       </div>
       <div className={styles.postContent}>
         <h2>{post.title}</h2>
-        <p>{post.content}</p>
+        <p>{post.text}</p>
       </div>
       <div className={styles.postFunctionality}>
         <p>id:{post.id}</p>
-        <button>Удалить</button>
+        <button onClick={() => handleDelete(post.id)}>Удалить</button>
       </div>
     </div>
   );
