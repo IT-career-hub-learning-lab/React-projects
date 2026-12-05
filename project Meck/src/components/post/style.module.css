@@ -1,78 +1,89 @@
 .post {
   display: flex;
   align-items: center;
-  gap: 26px;
-  min-height: 84px;
-  padding: 12px;
-  margin-bottom: 18px;
-  background-color: #4a6bce;
-  border-radius: 8px;
+  gap: 24px;
+  padding: 20px;
+  background: var(--glass);
+  border: var(--glass-border);
+  border-radius: 20px;
 }
 
 .postUser {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding-right: 10px;
-  border-right: 1px solid #3f5db8;
+  gap: 12px;
+  padding-right: 14px;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .postUser img {
-  width: 26px;
-  height: 26px;
+  width: 40px;
+  height: 40px;
+  filter: invert(1);
 }
 
-.postUser p {
+.postUser p,
+.postFunctionality p {
   margin: 0;
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 14px;
   white-space: nowrap;
 }
 
 .postContent {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 8px;
   flex: 1;
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .postContent h2 {
   margin: 0;
-  font-size: 18px;
-  line-height: 1.2;
-  text-align: left;
+  font-size: 27px;
 }
 
 .postContent p {
   margin: 0;
-  font-size: 30px;
-  font-weight: 700;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
+  font-size: 24px;
 }
 
 .postFunctionality {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   align-items: flex-end;
-  align-self: stretch;
-}
-
-.postFunctionality p {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 700;
+  gap: 16px;
 }
 
 .postFunctionality button {
-  padding: 8px 12px;
-  font-family: inherit;
+  padding: 9px 18px;
   font-size: 16px;
   font-weight: 700;
-  background-color: #33588c;
+  color: #fff;
+  background: var(--wine);
   border: none;
+  border-radius: 9px;
   cursor: pointer;
+}
+.postFunctionality p {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 700;
+  font-size: 20px;
+}
+.postUser p {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 700;
+  font-size: 20px;
+}
+
+@media (max-width: 600px) {
+  .post {
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .postUser p {
+    display: none;
+  }
+
+  .postContent p {
+    font-size: 18px;
+  }
 }

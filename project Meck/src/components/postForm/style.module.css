@@ -1,79 +1,95 @@
 .panel {
-  max-width: 508px;
-  padding: 60px 72px;
-  background-color: #7da0ff;
   position: sticky;
-  top: 20px;
+  top: 24px;
   align-self: flex-start;
-  min-height: 890px;
+  width: 400px;
+  min-height: 600px;
+  padding: 32px;
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  border: var(--glass-border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
 }
 
 .panel h2 {
-  margin: 0 0 124px;
+  margin: 0 0 40px;
   font-size: 36px;
   text-align: center;
 }
 
 .card {
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 30px 30px 30px 12px;
-  background-color: #3f5cc0;
-  border-radius: 15px;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px;
+  background: var(--glass);
+  border: var(--glass-border);
+  border-radius: 20px;
 }
 
 .card img {
-  width: 42px;
-  height: 42px;
+  align-self: flex-start;
+  width: 40px;
+  height: 40px;
+  filter: invert(1);
 }
 
-.postForm {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-  flex: 1;
-  min-width: 0;
-}
-
+.postForm,
 .fields {
   display: flex;
   flex-direction: column;
-  padding: 4px 10px 12px;
-  background-color: #4565c0;
+  gap: 18px;
 }
 
 .fields label {
-  margin: 5px;
-  font-size: 10px;
-  font-weight: 700;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 .fields input,
 .fields textarea {
-  font-family: inherit;
-  font-size: 16px;
-  font-weight: 700;
-  background: transparent;
+  width: 100%;
+  padding: 16px;
+  font-size: 17px;
+  color: #fff;
+  background: rgba(20, 15, 18, 0.55);
   border: none;
-  border-bottom: 1px solid #33477f;
+  border-bottom: 1px solid var(--ice);
 }
+
+.fields textarea {
+  height: 130px;
+  resize: none;
+}
+
 .fields input::placeholder,
 .fields textarea::placeholder {
-  color: #000000;
-}
-.fields textarea {
-  height: 40px;
-  resize: none;
+  color: #b9bec8;
 }
 
 .postForm button {
   align-self: flex-end;
-  padding: 10px 18px;
-  font-family: inherit;
+  margin-top: 10px;
+  padding: 10px 20px;
   font-size: 16px;
   font-weight: 700;
-  background-color: #33588c;
+  color: #fff;
+  background: var(--wine);
   border: none;
+  border-radius: 9px;
   cursor: pointer;
+}
+
+@media (max-width: 1050px) {
+  .panel {
+    position: static;
+    align-self: stretch;
+    width: 100%;
+    min-height: auto;
+    padding: 24px 12px;
+  }
 }
