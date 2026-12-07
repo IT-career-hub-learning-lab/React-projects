@@ -3,14 +3,13 @@ import PersonIcon from "../../assets/icons/person-icon.svg";
 import { useForm } from "react-hook-form";
 import axios from "axios";
 
-function PostForm({ setPosts }) {
+function PostForm() {
   const { register, handleSubmit, reset } = useForm();
 
   const onSubmit = (data) => {
     axios
       .post("https://6b127c24346a7b14ea751923.mockapi.io/posts", data)
       .then((response) => {
-        setPosts((prevPosts) => [...prevPosts, response.data]);
         reset();
       })
       .catch((error) => console.error(error));
