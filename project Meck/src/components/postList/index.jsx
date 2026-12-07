@@ -40,6 +40,21 @@ function PostList() {
     setCurrentPosts(allPosts.slice(start, end));
   }
 
+  function handleDelete(id) {
+    axios
+      .delete(`https://6b127c24346a7b14ea751923.mockapi.io/posts/${id}`)
+      .then(() => {
+        const updated = allPosts.filter((post) => post.id !== id);
+        const lastPage = Math.max(1, Math.ceil(updated.length / LIMIT));
+        const newPage = Math.min(page, lastPage);
+        const start = (newPage - 1) * LIMIT;
+
+        setAllPosts(updated);
+        setPage(newPage);
+        setCurrentPosts(updated.slice(start, start + LIMIT));
+      })
+      .catch((err) => console.error(err));
+  }
   return (
     <div className={styles.postList}>
       <h2>Список постов</h2>
@@ -50,7 +65,7 @@ function PostList() {
             id={post.id}
             title={post.title}
             content={post.text}
-            onDelete={() => {}}
+            onDelete={handleDelete}
           />
         );
       })}
