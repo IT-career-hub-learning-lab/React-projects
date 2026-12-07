@@ -30,6 +30,16 @@ function PostList() {
   useEffect(() => {
     fetchPosts();
   }, []);
+
+  function loadMorePosts() {
+    const nextPage = page + 1;
+    const start = (nextPage - 1) * LIMIT;
+    const end = start + LIMIT;
+
+    setPage(nextPage);
+    setCurrentPosts(allPosts.slice(start, end));
+  }
+
   return (
     <div className={styles.postList}>
       <h2>Список постов</h2>
@@ -44,7 +54,9 @@ function PostList() {
           />
         );
       })}
-      <button>Далее</button>
+      {page * LIMIT < allPosts.length && (
+        <button onClick={loadMorePosts}>Далее</button>
+      )}
     </div>
   );
 }
