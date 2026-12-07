@@ -1,5 +1,6 @@
 import styles from "./style.module.css";
 import PersonIcon from "../../assets/icons/person-icon.svg";
+import PropTypes from "prop-types";
 
 function Post({ title, content, onDelete, id }) {
   return (
@@ -19,4 +20,10 @@ function Post({ title, content, onDelete, id }) {
     </div>
   );
 }
+Post.propTypes = {
+  title: PropTypes.string.isRequired,
+  content: PropTypes.string.isRequired,
+  onDelete: PropTypes.func.isRequired,
+  id: PropTypes.string,
+};
 export default Post;
