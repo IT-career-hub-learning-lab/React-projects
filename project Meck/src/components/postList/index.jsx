@@ -6,7 +6,15 @@ function PostList({ posts, handleDelete, onNext, isLastPage }) {
     <div className={styles.postList}>
       <h2>Список постов</h2>
       {posts.map((post) => {
-        return <Post key={post.id} post={post} handleDelete={handleDelete} />;
+        return (
+          <Post
+            key={post.id}
+            id={post.id}
+            title={post.title}
+            content={post.text}
+            onDelete={handleDelete}
+          />
+        );
       })}
       <button onClick={onNext} disabled={isLastPage}>
         Далее
