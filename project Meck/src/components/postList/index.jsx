@@ -20,7 +20,7 @@ function PostList() {
       );
       setAllPosts(response.data);
       setCurrentPosts(response.data.slice(0, LIMIT));
-    } catch (err) {
+    } catch (error) {
       setError("Не удалось загрузить посты");
     } finally {
       setLoading(false);
@@ -40,39 +40,58 @@ function PostList() {
     setCurrentPosts(allPosts.slice(start, end));
   }
 
-  function handleDelete(id) {
-    axios
-      .delete(`https://6b127c24346a7b14ea751923.mockapi.io/posts/${id}`)
-      .then(() => {
-        const updated = allPosts.filter((post) => post.id !== id);
-        const lastPage = Math.max(1, Math.ceil(updated.length / LIMIT));
-        const newPage = Math.min(page, lastPage);
-        const start = (newPage - 1) * LIMIT;
+  async function handleDelete(id) {
+    try {
+      await axios.delete(
+        `https://6b127c24346a7b14ea751923.mockapi.io/posts/${id}`,
+      );
 
-        setAllPosts(updated);
-        setPage(newPage);
-        setCurrentPosts(updated.slice(start, start + LIMIT));
-      })
-      .catch((err) => console.error(err));
+      const updated = allPosts.filter((post) => post.id !== id);
+      // для сохранения текущей страницы после удаления поста, нужно пересчитать количество страниц и
+      // установить текущую страницу в пределах допустимого диапазона
+      const lastPage = Math.max(1, Math.ceil(updated.length / LIMIT));
+      const newPage = Math.min(page, lastPage);
+
+      const start = (newPage - 1) * LIMIT;
+
+      setAllPosts(updated);
+      setPage(newPage);
+      setCurrentPosts(updated.slice(start, start + LIMIT));
+    } catch (err) {
+      console.error("Помилка видалення:", err);
+    }
   }
+
   return (
     <div className={styles.postList}>
       <h2>Список постов</h2>
-      {currentPosts.map((post) => {
-        return (
-          <Post
-            key={post.id}
-            id={post.id}
-            title={post.title}
-            content={post.text}
-            onDelete={handleDelete}
-          />
-        );
-      })}
-      {page * LIMIT < allPosts.length && (
-        <button onClick={loadMorePosts}>Далее</button>
+
+      {loading && <p className={styles.loading}>Загрузка постов...</p>}
+
+      {error && <p className={styles.error}>{error}</p>}
+
+      {!loading && !error && (
+        <>
+          {currentPosts.map((post) => (
+            <Post
+              key={post.id}
+              id={post.id}
+              title={post.title}
+              content={post.text}
+              onDelete={handleDelete}
+            />
+          ))}
+          {page * LIMIT < allPosts.length && (
+            <button onClick={loadMorePosts}>Далее</button>
+          )}
+        </>
       )}
     </div>
   );
 }
 export default PostList;
+
+//С create - POST
+//R read - GET
+//U update - PUT/PATCH
+//D delete - DELETE

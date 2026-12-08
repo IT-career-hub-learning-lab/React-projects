@@ -33,6 +33,21 @@
   opacity: 0.4;
   cursor: default;
 }
+.loading {
+  padding: 24px;
+  font-size: 20px;
+  text-align: center;
+}
+
+.error {
+  padding: 16px;
+  font-size: 20px;
+  text-align: center;
+  color: #ffd0d6;
+  background: rgba(125, 27, 54, 0.45);
+  border: 1px solid rgba(255, 160, 175, 0.4);
+  border-radius: 12px;
+}
 
 @media (max-width: 1050px) {
   .postList {
