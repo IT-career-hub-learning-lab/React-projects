@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useEffect } from "react";
 import axios from "axios";
 
-const LIMIT = 9;
+const LIMIT = 3;
 
 function PostList() {
   const [allPosts, setAllPosts] = useState([]);
@@ -37,6 +37,14 @@ function PostList() {
     const end = start + LIMIT;
 
     setPage(nextPage);
+    setCurrentPosts(allPosts.slice(start, end));
+  }
+  function loadPreviousPosts() {
+    const prevPage = page - 1;
+    const start = (prevPage - 1) * LIMIT;
+    const end = start + LIMIT;
+
+    setPage(prevPage);
     setCurrentPosts(allPosts.slice(start, end));
   }
 
@@ -81,9 +89,12 @@ function PostList() {
               onDelete={handleDelete}
             />
           ))}
-          {page * LIMIT < allPosts.length && (
-            <button onClick={loadMorePosts}>Далее</button>
-          )}
+          <div className={styles.buttons}>
+            {page > 1 && <button onClick={loadPreviousPosts}>Назад</button>}
+            {page * LIMIT < allPosts.length && (
+              <button onClick={loadMorePosts}>Далее</button>
+            )}
+          </div>
         </>
       )}
     </div>
