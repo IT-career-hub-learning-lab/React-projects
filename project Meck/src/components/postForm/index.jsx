@@ -3,12 +3,13 @@ import PersonIcon from "../../assets/icons/person-icon.svg";
 import { useForm } from "react-hook-form";
 import axios from "axios";
 
+const BASE_URL = "https://6b127c24346a7b14ea751923.mockapi.io/posts";
 function PostForm() {
   const { register, handleSubmit, reset } = useForm();
 
   const onSubmit = (data) => {
     axios
-      .post("https://6b127c24346a7b14ea751923.mockapi.io/posts", data)
+      .post(BASE_URL, data)
       .then((response) => {
         reset();
       })

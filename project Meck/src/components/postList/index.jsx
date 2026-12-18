@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import axios from "axios";
 
 const LIMIT = 3;
+const BASE_URL = "https://6b127c24346a7b14ea751923.mockapi.io/posts";
 
 function PostList() {
   const [allPosts, setAllPosts] = useState([]);
@@ -15,9 +16,7 @@ function PostList() {
 
   async function fetchPosts() {
     try {
-      const response = await axios.get(
-        "https://6b127c24346a7b14ea751923.mockapi.io/posts",
-      );
+      const response = await axios.get(BASE_URL);
       setAllPosts(response.data);
       setCurrentPosts(response.data.slice(0, LIMIT));
     } catch (error) {
@@ -50,9 +49,7 @@ function PostList() {
 
   async function handleDelete(id) {
     try {
-      await axios.delete(
-        `https://6b127c24346a7b14ea751923.mockapi.io/posts/${id}`,
-      );
+      await axios.delete(`BASE_URL/${id}`);
 
       const updated = allPosts.filter((post) => post.id !== id);
       // для сохранения текущей страницы после удаления поста, нужно пересчитать количество страниц и
@@ -66,7 +63,7 @@ function PostList() {
       setPage(newPage);
       setCurrentPosts(updated.slice(start, start + LIMIT));
     } catch (err) {
-      console.error("Помилка видалення:", err);
+      console.error("Ошибка удаления:", err);
     }
   }
 
