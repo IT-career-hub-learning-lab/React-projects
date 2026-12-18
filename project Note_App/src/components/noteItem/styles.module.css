@@ -1,0 +1,49 @@
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 32px;
+  border: 1px solid rgba(226, 169, 90, 0.6);
+  border-radius: 14px;
+  background: rgba(90, 12, 24, 0.6);
+}
+
+.title {
+  margin-bottom: 8px;
+  font-size: 2rem;
+  font-weight: 500;
+}
+
+.text {
+  max-width: 460px;
+  font-size: 1.3rem;
+  color: rgba(246, 227, 200, 0.8);
+}
+
+.actions {
+  display: flex;
+  gap: 16px;
+}
+
+.button {
+  padding: 8px 28px;
+  font-family: inherit;
+  font-size: 1.2rem;
+  color: var(--text);
+  background: transparent;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.edit {
+  border: 1.5px solid #f0c040;
+}
+
+.delete {
+  border: 1.5px solid #e0102a;
+}
+
+.button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}

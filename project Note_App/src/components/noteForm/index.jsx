@@ -18,12 +18,26 @@ function NoteForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)}>
-      <input {...register("title", { required: "Enter your title" })} />
-      {errors.title && <p>{errors.title.message}</p>}
-      <input {...register("text", { required: "Enter your text" })} />
-      {errors.text && <p>{errors.text.message}</p>}
-      <button>Add Note</button>
+    <form className={styles.form} onSubmit={handleSubmit(onSubmit)}>
+      <div className={styles.field}>
+        <label htmlFor="title">Title</label>
+        <input
+          id="title"
+          placeholder="Enter note title..."
+          {...register("title", { required: "Enter your title" })}
+        />
+        {errors.title && <p className={styles.error}>{errors.title.message}</p>}
+      </div>
+      <div className={styles.field}>
+        <label htmlFor="text">Text</label>
+        <input
+          id="text"
+          placeholder="Enter note text..."
+          {...register("text", { required: "Enter your text" })}
+        />
+        {errors.text && <p className={styles.error}>{errors.text.message}</p>}
+      </div>
+      <button className={styles.button}>Add Note</button>
     </form>
   );
 }

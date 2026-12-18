@@ -17,11 +17,25 @@ function NoteItem({ note }) {
   }
 
   return (
-    <li>
-      <h2>{note.title}</h2>
-      <p>{note.text}</p>
-      <button onClick={() => setIsEditing(true)}>Edit</button>
-      <button onClick={() => dispatch(removeNote(note.id))}>Delete</button>
+    <li className={styles.item}>
+      <div className={styles.content}>
+        <h2 className={styles.title}>{note.title}</h2>
+        <p className={styles.text}>{note.text}</p>
+      </div>
+      <div className={styles.actions}>
+        <button
+          className={`${styles.button} ${styles.edit}`}
+          onClick={() => setIsEditing(true)}
+        >
+          Edit
+        </button>
+        <button
+          className={`${styles.button} ${styles.delete}`}
+          onClick={() => dispatch(removeNote(note.id))}
+        >
+          Delete
+        </button>
+      </div>
     </li>
   );
 }

@@ -6,7 +6,7 @@ function NoteList() {
   const notes = useSelector((state) => state.notes);
 
   return (
-    <ul>
+    <ul className={styles.list}>
       {notes.map((note) => (
         <NoteItem key={note.id} note={note} />
       ))}

@@ -17,16 +17,44 @@ function UpdateNoteForm({ note, onClose }) {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)}>
-      <input {...register("title", { required: "Enter your title" })} />
-      {errors.title && <p>{errors.title.message}</p>}
-      <input {...register("text", { required: "Enter your text" })} />
-      {errors.text && <p>{errors.text.message}</p>}
-      <button type="button" onClick={onClose}>
-        Cancel
-      </button>
-      <button type="submit">Save</button>
-    </form>
+    <div className={styles.overlay}>
+      <form className={styles.modal} onSubmit={handleSubmit(onSubmit)}>
+        <button type="button" className={styles.close} onClick={onClose}>
+          ×
+        </button>
+        <h2 className={styles.heading}>Edit Note</h2>
+
+        <div className={styles.field}>
+          <label htmlFor="edit-title">Title</label>
+          <input
+            id="edit-title"
+            {...register("title", { required: "Enter your title" })}
+          />
+          {errors.title && (
+            <p className={styles.error}>{errors.title.message}</p>
+          )}
+        </div>
+
+        <div className={styles.field}>
+          <label htmlFor="edit-text">Text</label>
+          <textarea
+            id="edit-text"
+            rows="4"
+            {...register("text", { required: "Enter your text" })}
+          />
+          {errors.text && <p className={styles.error}>{errors.text.message}</p>}
+        </div>
+
+        <div className={styles.actions}>
+          <button type="button" className={styles.cancel} onClick={onClose}>
+            Cancel
+          </button>
+          <button type="submit" className={styles.save}>
+            Save
+          </button>
+        </div>
+      </form>
+    </div>
   );
 }
 export default UpdateNoteForm;
