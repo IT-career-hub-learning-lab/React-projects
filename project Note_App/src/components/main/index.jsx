@@ -6,7 +6,7 @@ function Main() {
   return (
     <>
       <NoteForm />
-      {/* <NoteList /> */}
+      <NoteList />
     </>
   );
 }
