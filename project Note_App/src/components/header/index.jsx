@@ -1,8 +1,8 @@
 import styles from "./styles.module.css";
 function Header() {
   return (
-    <div>
-      <h1>My Note App</h1>
+    <div className={styles.header}>
+      <h1 className={styles.title}>My Note App</h1>
     </div>
   );
 }

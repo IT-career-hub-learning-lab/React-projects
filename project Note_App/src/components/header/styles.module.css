@@ -1,0 +1,22 @@
+.header {
+  padding: 40px 20px 24px;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+  font-size: 4rem;
+  font-weight: 500;
+  color: var(--gold);
+}
+
+.title::before,
+.title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--gold);
+}

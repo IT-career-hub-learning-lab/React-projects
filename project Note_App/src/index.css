@@ -1,0 +1,23 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-dark: #1e0509;
+  --bg-main: #4a0a14;
+  --gold: #e2a95a;
+  --text: #f6e3c8;
+  --red: #b3122a;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  color: var(--text);
+  background: radial-gradient(circle at top, var(--bg-main), var(--bg-dark) 70%)
+    fixed;
+}

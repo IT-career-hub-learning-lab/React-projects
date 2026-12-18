@@ -1,9 +1,9 @@
 import styles from "./styles.module.css";
 function Footer() {
   return (
-    <ul>
-      <li>2024</li>
-      <li>My Note App</li>
+    <ul className={styles.footer}>
+      <li>2027</li>
+      <li>Merry Christmas and Happy New Year!</li>
       <li>All rights reseved</li>
     </ul>
   );
